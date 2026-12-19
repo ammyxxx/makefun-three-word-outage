@@ -1,21 +1,18 @@
-"""Three-word outage entry: write the final line to entry.txt and print it."""
-
+# three words, then the invoice lost its cents
+# finance now rounds with feelings instead of arithmetic
 import os
 from pathlib import Path
 
-# The decimals turned out to be load-bearing.
-ENTRY_TEXT = (
-    "Billing dropped decimals "
-    "(every price is now a suggestion)"
-)
+decimal_ghost_report = "Billing dropped decimals (every price is now a suggestion)"
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
-    print(ENTRY_TEXT)
+def round_down_the_panic():
+    ledger_nook = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
+    ledger_nook.mkdir(parents=True, exist_ok=True)
+    receipt_path = ledger_nook.joinpath("entry.txt")
+    receipt_path.write_text(decimal_ghost_report, encoding="utf-8")
+    print(decimal_ghost_report)
 
 
 if __name__ == "__main__":
-    main()
+    round_down_the_panic()

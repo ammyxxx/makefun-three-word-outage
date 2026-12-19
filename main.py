@@ -1,9 +1,21 @@
+"""Three-word outage entry: write the final line to entry.txt and print it."""
+
 import os
+from pathlib import Path
 
-LINE = 'Billing dropped decimals (every price is now a suggestion)'
+# The decimals turned out to be load-bearing.
+ENTRY_TEXT = (
+    "Billing dropped decimals "
+    "(every price is now a suggestion)"
+)
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(LINE)
-print(LINE)
+
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
+    print(ENTRY_TEXT)
+
+
+if __name__ == "__main__":
+    main()
